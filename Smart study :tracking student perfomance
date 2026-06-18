@@ -1,0 +1,49 @@
+# STEP 1: IMPORT LIBRARIES
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+# STEP 2: CREATING THE DATASET
+
+np.random.seed(42)
+num_students = 40
+
+# Generating data for Study Hours and Grades
+study_hours = np.random.uniform(2, 10, num_students)
+grades = 35 + (6.0 * study_hours) + np.random.normal(0, 5, num_students)
+grades = np.clip(grades, 0, 100)
+
+student_data = {'Study_Hours': study_hours, 'Final_Grade': grades}
+df = pd.DataFrame(student_data)
+
+print('Dataset Preview ')
+print(df.head())
+print("\n")
+
+
+print("--- Data Analysis ---")
+print("Average Study Hours of Students:", round(df['Study_Hours'].mean(), 1))
+print("Average Final Grade of Students:", round(df['Final_Grade'].mean(), 1))
+
+# Finding the correlation (relationship strength) between hours and grades
+correlation = df['Study_Hours'].corr(df['Final_Grade'])
+print("Correlation between Study and Grades:", round(correlation, 2))
+print("\n")
+
+# STEP 4: PLOTTING THE GRAPH
+
+print("graph ")
+plt.figure(figsize=(6, 4))
+
+# Creating the scatter plot
+plt.scatter(df['Study_Hours'], df['Final_Grade'], color='blue', label='Student Data')
+
+plt.plot(np.unique(study_hours), np.poly1d(np.polyfit(study_hours, grades, 1))(np.unique(study_hours)), color='red', linewidth=2, label='Trend Line')
+plt.title('Study Hours vs Final Grade')
+plt.xlabel('Hours Studied')
+plt.ylabel('Final Grade (%)')
+plt.grid(True)
+plt.legend()
+plt.show()
